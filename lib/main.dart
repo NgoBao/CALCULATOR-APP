@@ -16,13 +16,14 @@ class CalculatorApp extends StatelessWidget {
   }
 }
 
+// Main calculator screen with state management for display, equation, and logic handling.
 class CalculatorScreen extends StatefulWidget {
   const CalculatorScreen({super.key});
 
   @override
   State<CalculatorScreen> createState() => _CalculatorScreenState();
 }
-
+// Structure same as the example, but one more top line to show the equation.
 class _CalculatorScreenState extends State<CalculatorScreen> {
   // Bottom line (current entry/result)
   String _display = '0';
@@ -36,7 +37,8 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
   bool _startNewNumber = true;
   bool _error = false;
 
-  // ===== Logic =====
+  // ALL Logic operations and state updates for the calculator.
+  // Three middleware functions for error handling and clearing state
   void _setError(String message) {
     setState(() {
       _display = message;
@@ -66,7 +68,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
       _error = false;
     });
   }
-
+  // These functions handle p formatting numbers, input, sign, percentage, operators, and equals
   double? _parseDisplay() => double.tryParse(_display);
 
   String _formatNumber(double value) {
@@ -185,7 +187,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
       _startNewNumber = true;
     });
   }
-
+  // logic for computing result based on operator (with error handling for divide by zero)
   double? _compute(double a, double b, String op) {
     switch (op) {
       case '+':
@@ -206,12 +208,14 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
     }
   }
 
-  // ===== UI =====
+  // UI BUILD with responsive card size, fixed screen height, 
+  // and 5 rows of buttons with spacing, animation on buttons, and ombre gradients.
   @override
   Widget build(BuildContext context) {
+    // media query for responsive sizing
     final size = MediaQuery.of(context).size;
 
-    // More "device-like" proportions (close to your screenshot)
+    // display size for the calculator 
     final cardWidth = min(size.width * 0.86, 360.0);
     final cardHeight = min(size.height * 0.86, 640.0);
 
@@ -246,7 +250,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
             ),
             child: Column(
               children: [
-                // ✅ Screen now stretches full width and has fixed height like picture
+                // screen area of the calulator
                 CalcScreen(
                   equation: _equation,
                   value: _display,
@@ -255,7 +259,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
 
                 const SizedBox(height: 18),
 
-                // ✅ Buttons area uses fixed 5 rows with consistent sizing
+                // Button grid area with 5 rows (AC ± % ÷, 7 8 9 ×, 4 5 6 -, 1 2 3 +, and wide 0 . =)
                 Expanded(
                   child: Column(
                     children: [
@@ -358,7 +362,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
   }
 }
 
-// ===== Screen widget (fixed like screenshot) =====
+// Screen widget with equation preview and main display
 class CalcScreen extends StatelessWidget {
   final String equation;
   final String value;
@@ -374,8 +378,8 @@ class CalcScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: double.infinity, // ✅ full width
-      height: 130, // ✅ fixed screen height (matches picture feel)
+      width: double.infinity, 
+      height: 130, 
       padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(24),
@@ -426,7 +430,7 @@ class CalcScreen extends StatelessWidget {
   }
 }
 
-// ===== Button widget (hover lift + ombre ops) =====
+//  Button widget (hover lift + ombre ops) with variants for numbers, operators, and utilities (AC ± %)
 enum ButtonVariant { number, op, utility }
 
 class CalcButton extends StatefulWidget {
@@ -461,7 +465,7 @@ class _CalcButtonState extends State<CalcButton> {
     return Expanded(
       flex: widget.wide ? 2 : 1,
       child: Padding(
-        padding: const EdgeInsets.all(8), // ✅ spacing like picture
+        padding: const EdgeInsets.all(8), 
         child: MouseRegion(
           onEnter: (_) => setState(() => _hover = true),
           onExit: (_) => setState(() => _hover = false),
@@ -500,7 +504,8 @@ class _CalcButtonState extends State<CalcButton> {
       ),
     );
   }
-
+  
+  // Background gradients based on button variant 
   LinearGradient _backgroundFor(ButtonVariant v) {
     switch (v) {
       case ButtonVariant.op:
